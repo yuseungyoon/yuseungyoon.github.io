@@ -59,7 +59,6 @@ const postLinkTitleBase = style({
   width: '100%',
   fontWeight: 450,
   color: 'inherit',
-  wordSpacing: dp(-1),
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',

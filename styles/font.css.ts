@@ -58,7 +58,7 @@ globalFontFace(geistMono, [
 ])
 
 export const fontFamily = {
-  sans: `"${monaSans}", "${hangul}", sans-serif`,
+  sans: `"${hangul}", sans-serif`,
   mono: `"${geistMono}", monospace`,
-  list: `"${geistMono}", "${hangul}", sans-serif`,
+  list: `"${hangul}", sans-serif`,
 }
