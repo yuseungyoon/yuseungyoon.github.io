@@ -1,3 +1,3 @@
 export function NotionDivider() {
-  return <hr />
+  return <hr className="my-10" />
 }

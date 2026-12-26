@@ -4,8 +4,7 @@ import { hasChildren } from 'features/notion/types'
 import { ChildrenBlocks } from '../../containers/ChildrenBlocks'
 import { getPlainText } from '../richText/getPlainText'
 import { RichText } from '../richText/RichText'
-import { lazy } from 'react'
-const Youtube = lazy(() => import('../_customBlocks/Youtube').then(c => ({ default: c.Youtube })))
+import { Youtube } from '../_customBlocks/Youtube'
 
 const YOUTUBE_REGEX = /<<(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)(?:[^\s>]*)?>>/
 
@@ -15,7 +14,7 @@ export function Paragraph({ block }: NotionComponentProps<'paragraph'>) {
   if (captured.length) return <Youtube videoId={captured} />
 
   return (
-    <div>
+    <div className="my-4">
       <p>
         {block.paragraph.rich_text.map((txt: RichTextItemResponse, idx: number) => (
           <RichText key={`${txt.type}${idx}`} richText={txt} />

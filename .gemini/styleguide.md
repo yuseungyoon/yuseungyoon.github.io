@@ -4,7 +4,7 @@
 
 - `*.tsx`: `PascalCase`
 - `*.ts`: `camelCase`
-- `*.css.ts`: 범위에 따라 `camelCase` 또는 `PascalCase`, 항상 `import * as css from '*.css'` 형태로 사용
+- 스타일: daisyUI/Tailwind 유틸리티 클래스를 사용하고, 전역 스타일은 `styles/global.css`에 작성
 
 ## 아키텍처
 

@@ -5,7 +5,7 @@ import { RichText } from '../richText/RichText'
 
 export function Toggle({ block }: NotionComponentProps<'toggle'>) {
   return (
-    <details>
+    <details className="my-4">
       <summary>
         {block.toggle.rich_text.map((txt: RichTextItemResponse, idx: number) => (
           <RichText key={`${txt.type}${idx}`} richText={txt} />

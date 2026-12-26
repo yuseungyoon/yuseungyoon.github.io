@@ -8,5 +8,5 @@ export function Equation({ block }: NotionComponentProps<'equation'>) {
     displayMode: true,
     output: 'mathml',
   })
-  return <div dangerouslySetInnerHTML={{ __html: html }} />
+  return <div className="my-6 overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
 }

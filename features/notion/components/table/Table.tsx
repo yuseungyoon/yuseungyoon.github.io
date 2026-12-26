@@ -10,8 +10,8 @@ export function Table({ block }: NotionComponentProps<'table'>) {
   const hasRowHeader = block.table.has_row_header
 
   return (
-    <div className="table">
-      <table>
+    <div className="my-6 overflow-x-auto">
+      <table className="table">
         {hasColumnHeader && rows.length > 0 && (
           <thead>
             <tr>

@@ -4,38 +4,36 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun run notion:fetch --if-missing && bun scripts/preparePostData.ts && vite dev",
-    "build": "bun run notion:fetch && bun scripts/preparePostData.ts && vite build",
+    "dev": "bun run notion:fetch --if-missing && bun --watch scripts/dev.ts",
+    "build": "bun run notion:fetch && bun scripts/build.tsx",
     "notion:fetch": "bun scripts/fetchNotion.ts",
-    "start": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "format": "oxfmt"
   },
   "dependencies": {
     "@notionhq/client": "^5.0.0",
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-start": "^1.169.5",
-    "@vanilla-extract/css": "^1.21.0",
     "dayjs": "^1.11.18",
     "es-hangul": "^2.3.8",
     "katex": "^0.16.25",
     "linkedom": "^0.18.12",
     "p-map": "^7.0.3",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
     "rss": "^1.2.2"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/bun": "^1.5.0",
     "@types/node": "^20",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/rss": "^0.0.32",
-    "@vanilla-extract/vite-plugin": "^5.2.6",
-    "@vitejs/plugin-react": "^6.3.0",
+    "daisyui": "^5.8.3",
     "oxfmt": "^0.55.0",
     "oxlint": "^1.70.0",
-    "typescript": "^5",
-    "vite": "^8.3.8"
+    "shiki": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5"
   }
 }

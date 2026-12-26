@@ -4,7 +4,7 @@ import { RichText } from '../richText/RichText'
 
 export function Callout({ block }: NotionComponentProps<'callout'>) {
   return (
-    <div>
+    <div className="my-6">
       <span>{'emoji' in block.callout.icon! && block.callout.icon.emoji}</span>{' '}
       <span>
         {block.callout.rich_text.map((txt: RichTextItemResponse, idx) => (

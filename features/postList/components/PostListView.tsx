@@ -1,5 +1,5 @@
+import { getPostPath } from 'features/notion/getPostPath'
 import type { PostIndex } from 'features/notion/types'
-import { Link } from '@tanstack/react-router'
 
 interface PostListViewProps {
   posts: PostIndex[]
@@ -7,7 +7,7 @@ interface PostListViewProps {
 
 export function PostListView({ posts }: PostListViewProps) {
   return (
-    <ul>
+    <ul className="list-none">
       {posts.map(p => (
         <PostListView.Row key={p.id} meta={p} />
       ))}
@@ -16,12 +16,11 @@ export function PostListView({ posts }: PostListViewProps) {
 }
 
 PostListView.Row = ({ meta }: { meta: PostIndex }) => {
-  const year = meta.date.slice(0, 4)
   return (
-    <li>
-      <Link to="/$year/$slug" params={{ year, slug: meta.slug }}>
+    <li data-search={[meta.title, meta.summary, ...meta.tags.map(t => t.name)].join('\n').toLowerCase()}>
+      <a href={getPostPath(meta)}>
         <span>{`${meta.title}`}</span> <span>{meta.date.split('-')[0]}</span>
-      </Link>
+      </a>
     </li>
   )
 }

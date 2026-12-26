@@ -3,11 +3,11 @@ export function Youtube({ videoId }: { videoId: string }) {
   const caption = `Youtube Video - ${url}`
 
   return (
-    <div>
+    <div className="my-6">
       <iframe
+        className="aspect-video w-full"
         src={url}
         title={caption}
-        frameBorder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen

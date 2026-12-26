@@ -6,7 +6,7 @@ import { RichText } from '../richText/RichText'
 
 export function BulletedListItem({ block }: NotionComponentProps<'bulleted_list_item'>) {
   return (
-    <li>
+    <li className="my-1">
       {block.bulleted_list_item.rich_text.map((txt: RichTextItemResponse, idx: number) => (
         <RichText key={`${txt.type}${idx}`} richText={txt} />
       ))}

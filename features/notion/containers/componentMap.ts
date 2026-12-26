@@ -18,9 +18,8 @@ import { Toggle } from '../components/toggle/Toggle'
 import { NotionDivider } from '../components/divider/NotionDivider'
 import type { ExtendedBlockTypes, NotionBlockComponent } from 'features/notion/types'
 import { Table } from '../components/table/Table'
-import { lazy } from 'react'
 import { Code } from '../components/code/Code'
-const Equation = lazy(() => import('../components/equation/Equation').then(c => ({ default: c.Equation })))
+import { Equation } from '../components/equation/Equation'
 
 export const blockComponentMap: Partial<{ [K in ExtendedBlockTypes]: NotionBlockComponent<K> }> = {
   bookmark: Bookmark,
