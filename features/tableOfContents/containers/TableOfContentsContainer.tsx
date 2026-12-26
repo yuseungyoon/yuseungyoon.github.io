@@ -1,6 +1,4 @@
-
 import { RenderHeadings } from '../components/RenderHeadings'
-import * as css from './TableOfContentsContainer.css'
 import { processHeadings } from '../util/processHeadings'
 import { TraversableBlock } from 'features/notion/types'
 
@@ -9,10 +7,10 @@ export function TableOfContentsContainer({ blocks }: { blocks: TraversableBlock[
 
   return (
     headings.length > 0 && (
-      <aside className={css.aside}>
-        <div className={css.frame}>
-          <h2 className={css.title}>목차</h2>
-          <div className={css.tocFrame}>
+      <aside>
+        <div>
+          <h2>목차</h2>
+          <div>
             <RenderHeadings headings={headings} />
           </div>
         </div>

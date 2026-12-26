@@ -3,7 +3,6 @@ import type { NotionComponentProps } from 'features/notion/types'
 import { hasChildren } from 'features/notion/types'
 import { ChildrenBlocks } from '../../containers/ChildrenBlocks'
 import { getPlainText } from '../richText/getPlainText'
-import * as css from './Paragraph.css'
 import { RichText } from '../richText/RichText'
 import { lazy } from 'react'
 const Youtube = lazy(() => import('../_customBlocks/Youtube').then(c => ({ default: c.Youtube })))
@@ -17,7 +16,7 @@ export function Paragraph({ block }: NotionComponentProps<'paragraph'>) {
 
   return (
     <div>
-      <p className={css.paragraph}>
+      <p>
         {block.paragraph.rich_text.map((txt: RichTextItemResponse, idx: number) => (
           <RichText key={`${txt.type}${idx}`} richText={txt} />
         ))}

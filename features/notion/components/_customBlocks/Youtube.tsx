@@ -1,12 +1,10 @@
-import * as css from './Youtube.css'
 export function Youtube({ videoId }: { videoId: string }) {
   const url = `https://www.youtube.com/embed/${videoId}`
   const caption = `Youtube Video - ${url}`
 
   return (
-    <div className={css.frame}>
+    <div>
       <iframe
-        className={css.youtube}
         src={url}
         title={caption}
         frameBorder="0"

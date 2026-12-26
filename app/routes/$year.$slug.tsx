@@ -1,10 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import siteMeta from 'assets/meta'
-import { Spacing } from 'components/base/Spacing'
-import { Section } from 'components/layout/Section'
 import { RenderNotion } from 'features/notion/containers/_RenderNotion'
 import { getPostBySlug } from 'features/notion/postData'
-import * as pageStyles from 'features/post/containers/PostPage.css'
 import { Top } from 'features/post/containers/Top'
 import { Suspense } from 'react'
 
@@ -35,14 +32,11 @@ function PostPage() {
   return (
     <>
       <Top meta={meta} />
-      <div className={pageStyles.contentLayout}>
-        <Suspense fallback={<>...</>}>
-          <Section>
-            <RenderNotion blocks={content} />
-          </Section>
-        </Suspense>
-      </div>
-      <Spacing size={60} />
+      <Suspense fallback={<>...</>}>
+        <section>
+          <RenderNotion blocks={content} />
+        </section>
+      </Suspense>
     </>
   )
 }

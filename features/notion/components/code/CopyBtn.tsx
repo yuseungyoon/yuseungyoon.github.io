@@ -1,7 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import * as css from './Code.css'
-import { CheckIcon, CopyIcon } from '@radix-ui/react-icons'
-import { color } from 'styles/vars/color.css'
 
 export function CopyBtn({ codeText }: { codeText: string }) {
   const [isCopied, setCopied] = useState(false)
@@ -19,8 +16,8 @@ export function CopyBtn({ codeText }: { codeText: string }) {
     }
   }
   return (
-    <button type="button" className={css.copyCode} onClick={copy} aria-label="코드 복사">
-      {isCopied ? <CheckIcon color={color.ok} /> : <CopyIcon />}
+    <button type="button" onClick={copy}>
+      {isCopied ? '(복사됨)' : '(복사)'}
     </button>
   )
 }

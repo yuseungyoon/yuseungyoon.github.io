@@ -1,8 +1,6 @@
 import { getHeadingId } from 'features/notion/components/heading/getHeadingId'
 import { getPlainText } from 'features/notion/components/richText/getPlainText'
-import { getHeadingLevel } from '../util/getHeadingLevel'
 import type { TableOfContentBlock } from '../util/processHeadings'
-import * as css from './TableOfContents.css'
 
 export function HeadingItem({ heading }: { heading: TableOfContentBlock }) {
   const richText = (() => {
@@ -21,15 +19,13 @@ export function HeadingItem({ heading }: { heading: TableOfContentBlock }) {
   const text = getPlainText(richText)
   const href = `#${getHeadingId(richText)}`
 
-  const className = css.listitem[getHeadingLevel(heading)]
-
   return (
-    <li className={className}>
-      <a className={css.listLink} href={href} target="_self">
+    <li>
+      <a href={href} target="_self">
         <span>{text}</span>
       </a>
       {heading.childrenHeadings.length > 0 && (
-        <ul className={css.listFrame}>
+        <ul>
           {heading.childrenHeadings.map(child => (
             <HeadingItem key={child.id} heading={child} />
           ))}

@@ -3,16 +3,13 @@ import type { NotionComponentProps } from 'features/notion/types'
 import { hasChildren } from 'features/notion/types'
 import { ChildrenBlocks } from '../../containers/ChildrenBlocks'
 import { RichText } from '../richText/RichText'
-import { li, liContent } from './NumberedList.css'
 
 export function NumberedListItem({ block }: NotionComponentProps<'numbered_list_item'>) {
   return (
-    <li className={li}>
-      <p className={liContent}>
-        {block.numbered_list_item.rich_text.map((txt: RichTextItemResponse, idx: number) => (
-          <RichText key={`${txt.type}${idx}`} richText={txt} />
-        ))}
-      </p>
+    <li>
+      {block.numbered_list_item.rich_text.map((txt: RichTextItemResponse, idx: number) => (
+        <RichText key={`${txt.type}${idx}`} richText={txt} />
+      ))}
       {hasChildren(block) && <ChildrenBlocks childrenBlocks={block.numbered_list_item.children} />}
     </li>
   )

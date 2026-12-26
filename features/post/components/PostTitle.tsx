@@ -1,8 +1,6 @@
-import * as css from './PostTitle.css'
-
 export function PostTitle({ title }: { title: string }) {
   return (
-    <h1 className={css.title}>
+    <h1>
       <span>{title}</span>
     </h1>
   )

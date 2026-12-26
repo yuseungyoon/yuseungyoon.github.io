@@ -1,10 +1,9 @@
 import type { PostIndex } from 'features/notion/types'
-import * as css from './Tags.css'
 
 type Tag = PostIndex['tags'][number]
 export function Tags({ tags }: { tags: Tag[] }) {
   return (
-    <div className={css.tagsFrame}>
+    <div>
       {tags.map(t => (
         <Tag key={t.id} tag={t} />
       ))}
@@ -13,5 +12,5 @@ export function Tags({ tags }: { tags: Tag[] }) {
 }
 
 function Tag({ tag }: { tag: Tag }) {
-  return <span className={css.tag}>{tag.name}</span>
+  return <span>{tag.name}</span>
 }

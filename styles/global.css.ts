@@ -1,138 +1,105 @@
 import { globalStyle } from '@vanilla-extract/css'
-import { fontFamily } from 'styles/font.css'
-import { color } from './vars/color.css'
+import { fontFamily } from './font.css'
 
-globalStyle('*, *:before, *:after', {
-  boxSizing: 'border-box',
-  MozBoxSizing: 'border-box',
-  WebkitTapHighlightColor: 'transparent',
-})
-
-globalStyle('::selection', {
-  backgroundColor: color.accent,
-  color: color.black,
-})
-
-globalStyle('html', {
-  fontSize: '100%',
+globalStyle('*', {
   margin: 0,
   padding: 0,
 })
 
 globalStyle('body', {
+  maxWidth: '100vw',
+  overflowX: 'hidden',
   fontFamily: fontFamily.sans,
-  height: 'auto',
-  backgroundColor: color.background,
-  margin: '0',
-  padding: 0,
-  lineHeight: 1,
-  textSizeAdjust: '100%',
+  fontSize: '1rem',
+  lineHeight: 1.65,
   WebkitTextSizeAdjust: '100%',
-  MozTextSizeAdjust: '100%',
-  MozOsxFontSmoothing: 'grayscale',
-  WebkitFontSmoothing: 'antialiased',
 })
 
 globalStyle('main', {
-  padding: 0,
   margin: '0 auto',
+  overflowWrap: 'break-word',
+  maxWidth: '40rem',
 })
 
-globalStyle('article, section, nav, p, h1, h2, h3, h4, h5, h6', {
-  margin: 0,
-  padding: 0,
-  color: color.text,
-})
-
-globalStyle('body[data-theme], body[data-theme] nav, body[data-theme] section', {
-  transition: 'background-color .2s cubic-bezier(.4, 0, .4, 1), color .2s cubic-bezier(.4, 0, .4, 1)',
+globalStyle('h1, h2, h3, h4, h5, h6, strong, th', {
+  fontSize: '1rem',
+  fontWeight: 600,
 })
 
 globalStyle('a', {
-  fontSize: 'inherit',
-  textDecoration: 'none',
-  color: 'inherit',
-  outline: 0,
-  backgroundColor: 'transparent',
-  border: 'none',
+  color: '#666',
+  textDecoration: 'underline',
+  textUnderlineOffset: '0.2rem',
+})
+
+globalStyle('code, pre', {
+  fontFamily: fontFamily.mono,
+  fontSize: '0.85rem',
+})
+
+globalStyle('pre, .table', {
+  overflowX: 'auto',
 })
 
 globalStyle('ul, ol', {
-  display: 'block',
-  width: '100%',
-  padding: 0,
-  margin: 0,
+  listStylePosition: 'inside',
 })
 
-globalStyle('pre', {
-  overflow: 'auto',
+globalStyle('main > ul', {
+  listStyleType: 'none',
 })
 
-globalStyle('code, pre, pre span', {
-  fontFamily: fontFamily.mono,
-  fontFeatureSettings: 'normal',
-  MozTabSize: 2,
-  tabSize: 2,
-})
-
-globalStyle('hr', {
-  display: 'block',
-  height: '1px',
-  border: 0,
-  margin: 0,
-  padding: 0,
-})
-
-globalStyle('img, video, canvas, svg', {
-  verticalAlign: 'middle',
-})
-
-globalStyle('::selection, ::-moz-selection', {
-  backgroundColor: 'transparent',
-})
-
-globalStyle('p, span, code, ul li, ol li, li', {
-  fontSize: '100%',
-})
-
-globalStyle('span>code', {
-  wordBreak: 'break-all',
-})
-
-//global UL, OL Styling b/c of nested selector issue of vanilla extract
-
-globalStyle('article ul', {
-  listStyleType: 'disc',
-})
-
-globalStyle('article ul ul', {
-  listStyleType: 'circle',
-})
-
-globalStyle('article ul ul ul', {
-  listStyleType: 'square',
-})
-
-globalStyle('article ol', {
-  listStyleType: 'decimal',
-})
-
-globalStyle('article ol ol', {
+globalStyle('ol ol', {
   listStyleType: 'lower-alpha',
 })
 
-globalStyle('article ol ol ol', {
+globalStyle('ol ol ol', {
   listStyleType: 'lower-roman',
 })
 
-globalStyle('button, input[type="button"], input[type="submit"]', {
-  padding: 0,
-  borderRadius: 0,
-  backgroundColor: 'transparent',
-  cursor: 'pointer',
-  border: 'none',
+globalStyle('table', {
+  borderSpacing: '1ch 0',
 })
 
-globalStyle('button, input, select, textarea', {
-  fontFamily: 'inherit',
+globalStyle('th', {
+  textAlign: 'left',
+})
+
+globalStyle('hr', {
+  border: 0,
+})
+
+globalStyle('button', {
+  font: 'inherit',
+  color: 'inherit',
+  textAlign: 'inherit',
+  background: 'none',
+  border: 0,
+})
+
+globalStyle('img', {
+  maxWidth: '100%',
+})
+
+globalStyle('iframe', {
+  width: '100%',
+  aspectRatio: '16 / 9',
+  border: 0,
+})
+
+globalStyle('dialog', {
+  width: '100%',
+  maxWidth: 'none',
+  height: '100%',
+  maxHeight: 'none',
+  border: 0,
+})
+
+globalStyle('figure', {
+  marginBlock: '1rem',
+})
+
+globalStyle('figcaption', {
+  fontSize: '0.9rem',
+  color: '#666',
 })

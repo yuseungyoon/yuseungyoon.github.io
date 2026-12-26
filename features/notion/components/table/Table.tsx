@@ -1,7 +1,6 @@
 import type { RichTextItemResponse } from '@notionhq/client/build/src/api-endpoints'
 import { hasChildren, type NotionComponentProps } from 'features/notion/types'
 import { RichText } from '../richText/RichText'
-import * as css from './Table.css'
 
 export function Table({ block }: NotionComponentProps<'table'>) {
   if (!hasChildren(block)) return null
@@ -11,13 +10,13 @@ export function Table({ block }: NotionComponentProps<'table'>) {
   const hasRowHeader = block.table.has_row_header
 
   return (
-    <div className={css.tableWrapper}>
-      <table className={css.table}>
+    <div className="table">
+      <table>
         {hasColumnHeader && rows.length > 0 && (
           <thead>
             <tr>
               {(rows[0] as any).table_row.cells.map((cell: RichTextItemResponse[], cellIdx: number) => (
-                <th key={cellIdx} className={css.th}>
+                <th key={cellIdx}>
                   {cell.map((txt: RichTextItemResponse, txtIdx: number) => (
                     <RichText key={`${txt.type}${txtIdx}`} richText={txt} />
                   ))}
@@ -33,7 +32,7 @@ export function Table({ block }: NotionComponentProps<'table'>) {
                 const isRowHeader = hasRowHeader && cellIdx === 0
                 const Tag = isRowHeader ? 'th' : 'td'
                 return (
-                  <Tag key={cellIdx} className={isRowHeader ? css.th : css.td}>
+                  <Tag key={cellIdx}>
                     {cell.map((txt: RichTextItemResponse, txtIdx: number) => (
                       <RichText key={`${txt.type}${txtIdx}`} richText={txt} />
                     ))}
